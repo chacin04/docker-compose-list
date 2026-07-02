@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  postgres_db:
+    image: postgres:16-alpine
+    container_name: name_contenedor   # El mismo nombre que usabas antes
+    restart: unless-stopped            # Se reinicia solo si falla o al arrancar el sistema
+    environment:
+      POSTGRES_USER: admin             # 👈 Cámbialo por tu usuario preferido
+      POSTGRES_PASSWORD: admin123      # 👈 Cámbialo por tu contraseña segura
+      POSTGRES_DB: name_db          # 👈 Cámbialo por el nombre de tu base de datos
+    ports:
+      - "5432:5432"                    # Expone Postgres en tu localhost:5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # Persistencia (los datos NO se pierden al bajar el contenedor)
+
+# Volumen nombrado para guardar los datos físicamente en tu disco
+volumes:
+  postgres_data:
+    driver: local
